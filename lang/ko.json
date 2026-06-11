@@ -1,0 +1,358 @@
+{
+    "pf2e-ranged-combat": {
+        "module-name": "PF2e Ranged Combat",
+        "config": {
+            "schemaVersion": {
+                "name": "스키마 버전",
+                "hint": "이 모듈이 사용하는 데이터의 현재 버전"
+            },
+            "postToChat": {
+                "none": "없음",
+                "simple": "간단히",
+                "full": "전체"
+            },
+            "postActionToChat": {
+                "name": "액션을 채팅에 게시",
+                "hint": "액션을 모방하는 매크로를 실행할 때, 간단한 메시지를 게시하거나 전체 액션을 채팅에 게시합니다."
+            },
+            "postAmmunitionToChat": {
+                "name": "탄약을 채팅에 게시",
+                "hint": "원거리 무기를 발사할 때, 간단한 메시지 또는 탄약 아이템 전체를 채팅에 게시합니다."
+            },
+            "preventFireNotLoaded": {
+                "name": "장전되지 않은 무기 발사 방지",
+                "hint": "재장전이 1 이상인 무기에 대해, 해당 무기의 장전(loaded) 효과가 없으면 공격 굴림을 막습니다."
+            },
+            "advancedAmmunitionSystemPlayer": {
+                "name": "고급 탄약 시스템",
+                "hint": "플레이어 캐릭터만 해당. 재장전 무기 및 연발 무기의 장전된 탄약을 추적합니다. '장전되지 않은 무기 발사 방지'를 덮어씁니다."
+            },
+            "advancedThrownWeaponSystemPlayer": {
+                "name": "고급 투척 무기 시스템",
+                "hint": "플레이어 캐릭터만 해당. 사용 후 떨어진 투척 무기를 처리하고, 다음 공격 전에 또 다른 무기를 꺼내야 합니다."
+            },
+            "requiredPermissionToShowMessages": {
+                "name": "메시지를 보려는 최소 권한",
+                "hint": "이 모듈의 일부 기능은 채팅 메시지를 보냅니다(예: 재장전).\n행동을 수행하는 행위자에 대한 권한이 부족한 플레이어에게는 그 메시지를 숨깁니다."
+            },
+            "hideTokenIcons": {
+                "name": "토큰 효과 아이콘 숨기기",
+                "hint": "이 모듈이 만든 효과의 토큰 아이콘을 숨깁니다."
+            },
+            "category": {
+                "chatControls": {
+                    "header": "채팅 제어",
+                    "description": {
+                        "main": "채팅 게시에 관한 설정.",
+                        "full": "전체: 액션이나 아이템 전체를 게시합니다.",
+                        "simple": "간단히: 발생한 일을 설명하는 간단한 메시지만 게시합니다.",
+                        "none": "없음: 메시지를 게시하지 않습니다."
+                    }
+                },
+                "ammunitionSystemPlayer": {
+                    "header": "탄약 시스템 (플레이어)",
+                    "description": "플레이어 캐릭터의 원거리 공격 시 탄약을 검사하고 처리하는 방식을 제어합니다."
+                },
+                "ammunitionSystemNPC": {
+                    "header": "탄약 시스템 (NPC)",
+                    "description": {
+                        "line1": "NPC 캐릭터의 원거리 공격 시 탄약을 검사하고 처리하는 방식을 제어합니다.",
+                        "line2": "고급 탄약 시스템은 모듈에 포함된 NPC 무기 설정 매크로로 제어합니다."
+                    }
+                },
+                "ammunitionEffects": {
+                    "header": "탄약 효과",
+                    "description": "활성화하면 시스템 기본 탄약 효과 처리를 모듈이 대신합니다. 효과가 있는 탄약으로 무기를 발사할 때, 해당 탄약의 효과가 다음 피해 굴림에 적용됩니다. 발사와 피해 굴림 사이에 무기의 탄약을 바꿔도 실제로 발사된 탄약의 효과가 적용되며, 현재 선택된 탄약의 효과가 아닙니다."
+                },
+                "advancedThrownWeaponSystem": {
+                    "header": "고급 투척 무기 시스템",
+                    "description": {
+                        "line1": "활성화하면 투척 무기 꾸러미(예: 칼이나 폭탄)를 처리해, 하나를 뽑거나 집어넣을 때 새 상태의 아이템 1개로 새 스택을 만듭니다. 나머지 스택은 변경 없이 유지됩니다. 동일 아이템이 이미 새 상태의 스택으로 존재하면 그 스택으로 이동합니다.",
+                        "line2": "이 옵션은 플레이어 캐릭터형 행위자에게만 적용됩니다. NPC의 경우 NPC 무기 설정 매크로에서 켤 수 있습니다."
+                    }
+                },
+                "miscellaneous": {
+                    "header": "기타",
+                    "description": "다른 곳에 속하지 않는 설정들."
+                }
+            }
+        },
+        "dialog": {
+            "button": {
+                "cancel": "취소"
+            }
+        },
+        "huntPrey": {
+            "warningNoAction": "{token}에게 사냥감 추적(Hunt Prey) 액션이 없습니다.",
+            "unknownToken": "알 수 없는 토큰",
+            "maxTargetsOne": "1",
+            "maxTargetsTwo": "2",
+            "maxTargetsThree": "3",
+            "shareWithTwo": "두 명의 동료와 효과를 공유할 수 있습니다.",
+            "shareWithOne": "한 명의 동료와 효과를 공유할 수 있습니다.",
+            "huntThreeTargets": "{token}이(가) {target1}, {target2}, {target3}을(를) 사냥감으로 지정합니다.",
+            "huntTwoTargets": "{token}이(가) {target1}와(과) {target2}을(를) 사냥감으로 지정합니다.",
+            "huntOneTarget": "{token}이(가) {target1}을(를) 사냥감으로 지정합니다.",
+            "warningNoTarget": "대상이 선택되지 않았습니다.",
+            "warningTooManyTargets": "최대 {maxTargets}명의 사냥감만 지정할 수 있습니다.",
+            "precision": {
+                "attackNumber": "사냥감 대상 공격",
+                "first": "첫 번째",
+                "second": "두 번째",
+                "third": "세 번째",
+                "subsequent": "그 이후"
+            },
+            "huntersEdge": {
+                "flurry": "Flurry",
+                "precision": "Precision",
+                "outwit": "Outwit"
+            }
+        },
+        "linkCompanion": {
+            "noAnimalCompanionFeat": "{actor}에게 동물 동료(Animal Companion) 레인저 재주가 없습니다.",
+            "noTarget": "동물 동료로 지정할 단일 대상을 선택해야 합니다.",
+            "rangersAnimalCompanion": "{actor}의 동물 동료",
+            "masterfulAnimalCompanion": "{actor}의 숙련된 동물 동료",
+            "linkedCompanion": "{companion}은(는) 이제 {master}의 동료입니다."
+        },
+        "thrownWeapons": {
+            "warningNotEquipped": "{weapon}이(가) 장착되지 않았습니다!",
+            "warningNoAmmoLeft": "{weapon}이(가) 더 이상 남아 있지 않습니다!"
+        },
+        "npcWeaponSystem": {
+            "warningNpcOnly": "이 기능은 NPC에서만 사용할 수 있습니다.",
+            "dialog": {
+                "title": "NPC 무기 설정",
+                "hint": "여기서 PF2e Ranged Combat 모듈이 사용할 NPC를 설정할 수 있습니다.",
+                "legendGeneral": "일반",
+                "enableAmmunition": "고급 탄약 시스템 활성화",
+                "enableThrown": "고급 투척 무기 시스템 활성화",
+                "legendMapping": "무기 매핑",
+                "mappingHint": "NPC의 각 공격을 무기와 탄약에 매핑하면, 모듈은 그것을 PC의 무기처럼 다룹니다.",
+                "labelWeapon": "무기",
+                "weaponTypeMelee": "근접",
+                "weaponTypeRanged": "원거리",
+                "labelAmmunition": "탄약",
+                "done": "완료",
+                "cancel": "취소"
+            }
+        },
+        "ammunitionSystem": {
+            "disabled": "PF2e 시스템 7.7에서 탄약 처리 방식이 바뀌어 이 기능이 비활성화되었습니다. 추후 업데이트에서 복원될 예정입니다.",
+            "fireWeapon": "{actor}이(가) {ammunition}을(를) 발사합니다.",
+            "fireWeaponRepeating": "{actor}이(가) {ammunition}을(를) 발사합니다 ({remaining}/{capacity} 남음).",
+            "warning": {
+                "noCompatibleAmmunition": "{actor}에게 {weapon}에 사용할 탄약이 없습니다."
+            },
+            "select": {
+                "title": "탄약 선택",
+                "titleWithWeapon": "탄약 선택 ({weapon})",
+                "action": {
+                    "load": "장전할 탄약을 선택하세요.",
+                    "switch": "교체할 탄약을 선택하세요.",
+                    "unload": "내릴 탄약을 선택하세요.",
+                    "fire": "발사할 탄약을 선택하세요."
+                },
+                "header": {
+                    "loaded": "장전됨",
+                    "current": "현재",
+                    "equipped": "장착됨",
+                    "depleted": "고갈됨",
+                    "clear": "해제"
+                },
+                "option": {
+                    "setAsAmmunition": "탄약으로 설정",
+                    "clear": "선택된 탄약 해제"
+                },
+                "warning": {
+                    "noneValid": "{weapon}에 사용할 수 있는 탄약이 없습니다."
+                }
+            },
+            "jammed": {
+                "weaponJammed": "{weapon}이(가) 걸렸습니다(jammed)."
+            },
+            "check": {
+                "weaponNotLoaded": "{weapon}이(가) 장전되어 있지 않습니다.",
+                "magazineNotLoaded": "{weapon}에 탄창이 장전되어 있지 않습니다.",
+                "magazineEmpty": "{weapon}의 탄창이 비었습니다.",
+                "magazineNotEnough": "{weapon}의 탄창에 탄약이 부족합니다",
+                "chamberNotLoaded": "{weapon}의 현재 약실에 탄약이 장전되어 있지 않습니다.",
+                "bothBarrelsNotLoaded": "{weapon}의 두 약실이 모두 장전되어 있지 않습니다.",
+                "bothBarrelsNotEnough": "{weapon}이 두 약실을 모두 발사할 탄약이 부족합니다.",
+                "noAmmunitionSelected": "{weapon}에 탄약이 선택되지 않았습니다.",
+                "noAmmunitionRemaining": "{weapon}에 남은 탄약이 없습니다.",
+                "notEnoughAmmunition": "{weapon}에 남은 탄약이 부족합니다."
+            },
+            "effect": {
+                "config": {
+                    "enable": {
+                        "name": "탄약 효과 활성화",
+                        "hint": "시스템 기본 탄약 효과를 모듈이 대체하여, 직전에 발사된 탄약 효과를 적용합니다"
+                    },
+                    "warningLevel": {
+                        "name": "탄약 효과 경고 수준",
+                        "hint": "탄약 효과가 예상대로 적용되지 않을 수 있을 때 표시할 경고 수준입니다."
+                    }
+                },
+                "warning": {
+                    "notMatched": {
+                        "verbose": "무기의 현재 탄약이 피해 굴림에 적용된 탄약 효과와 일치하지 않습니다. 직전 공격 굴림 이후 무기의 탄약이 바뀌었을 수 있습니다.",
+                        "simple": "무기 탄약이 탄약 효과와 일치하지 않습니다."
+                    },
+                    "damageWithoutEffect": {
+                        "verbose": "무기의 현재 탄약에는 효과가 있지만, 이번 피해 굴림에는 적용되지 않았습니다. 직전 공격 굴림 이후 무기의 탄약이 바뀌었거나, 공격 굴림 없이 피해를 굴렸을 수 있습니다.",
+                        "simple": "무기 피해 굴림에 탄약 효과가 적용되지 않았습니다."
+                    },
+                    "button": {
+                        "ok": "확인",
+                        "showSimple": "확인 (간단 메시지로 표시)",
+                        "doNotShow": "확인 (다시 표시하지 않음)"
+                    }
+                }
+            },
+            "actions": {
+                "names": {
+                    "reload": "재장전",
+                    "unload": "내리기",
+                    "reloadMagazine": "탄창 재장전",
+                    "nextChamber": "다음 약실"
+                },
+                "clearJam": {
+                    "actionName": "걸림 해제",
+                    "warningNoJammedWeapons": "{actor}에게 걸린 무기가 없습니다.",
+                    "clearJamMessage": "{actor}이(가) {weapon}의 걸림을 해제합니다."
+                },
+                "consolidateAmmunition": {
+                    "chatMessage": "{actor}이(가) 탄약을 정리합니다.",
+                    "infoAlreadyConsolidated": "연발 탄약이 이미 정리되어 있습니다!"
+                },
+                "nextChamber": {
+                    "noCapacityWeapons": "용량(capacity) 특성을 가진 무기가 없습니다.",
+                    "warningAlreadyLoaded": "{weapon}에 이미 {ammunition}이(가) 선택된 약실이 장전되어 있습니다!",
+                    "chatMessageSelectChamber": "{actor}이(가) {weapon}에서 {ammunition}이(가) 장전된 약실을 선택합니다.",
+                    "warningAlreadySelected": "{weapon}에 이미 장전된 약실이 선택되어 있습니다!",
+                    "chatMessageSelectNextChamber": "{actor}이(가) {weapon}의 다음 장전된 약실을 선택합니다."
+                },
+                "reload": {
+                    "magazine": {
+                        "warning": {
+                            "noRepeatingWeapons": "{actor}에게 연발 무기가 없습니다.",
+                            "fullyLoaded": "{weapon}에 이미 가득 찬 탄창이 장전되어 있습니다.",
+                            "alreadyMoreAmmo": "{weapon}의 현재 탄창에 {ammo}만큼의 탄약이 이미 장전되어 있습니다."
+                        }
+                    },
+                    "warning": {
+                        "noReloadableWeapons": "{actor}에게 재장전 가능한 무기가 없습니다.",
+                        "noMagazineLoaded": "{weapon}에 탄창이 장전되어 있지 않습니다!",
+                        "magazineEmpty": "{weapon}의 탄창이 비었습니다!",
+                        "alreadyLoaded": "{weapon}이(가) 이미 장전되어 있습니다.",
+                        "alreadyFullyLoaded": "{weapon}이(가) 이미 완전히 장전되어 있습니다.",
+                        "notEnoughAmmunition": "{weapon}에 선택된 탄약이 비었습니다."
+                    },
+                    "performed": {
+                        "weapon": "{actor}이(가) {weapon}을(를) 재장전합니다.",
+                        "weaponAmmunition": "{actor}이(가) {weapon}을(를) {ammunition}(으)로 재장전합니다.",
+                        "weaponAmmunitionCharges": "{actor}이(가) {weapon}을(를) {ammunition}(으)로 재장전합니다 ({charges}/{maxCharges})."
+                    }
+                },
+                "switchAmmunition": {
+                    "warningNoWeaponUsesAmmunition": "{actor}에게 탄약을 쓰는 무기가 없습니다."
+                },
+                "unload": {
+                    "noLoadedWeapons": "{actor}에게 내릴 수 있는 무기가 없습니다.",
+                    "warningNotLoaded": "{weapon}이(가) 장전되어 있지 않습니다!",
+                    "unloadWeapon": "{actor}이(가) {weapon}에서 탄약을 내립니다.",
+                    "unloadWeaponAmmunition": "{actor}이(가) {weapon}에서 {ammunition}을(를) 내립니다."
+                }
+            }
+        },
+        "weaponSystem": {
+            "select": {
+                "title": "무기 선택",
+                "action": {
+                    "generic": "무기로 선택.",
+                    "reload": "재장전할 무기를 선택하세요.",
+                    "unload": "탄약을 내릴 무기를 선택하세요.",
+                    "switchAmmunition": "탄약을 교체할 무기를 선택하세요."
+                }
+            },
+            "carried": {
+                "held": "들고 있음",
+                "equipped": "장착됨",
+                "worn": "착용",
+                "stowed": "보관"
+            }
+        },
+        "utils": {
+            "singleCharacterSelected": "단일 캐릭터를 선택해야 합니다.",
+            "warningDialog1": "이 작업을 수행할 수 없는 이유:",
+            "warningDialog2": "이것은 PF2e Ranged Combat 모듈의 기능입니다.",
+            "warningDialog3": "모듈 사용법은 <a href=\"https://github.com/JDCalvert/FVTT-PF2e-Ranged-Combat/blob/main/README.md\">여기</a>에서 확인할 수 있습니다.",
+            "buttonOK": "확인",
+            "buttonDoNotShowAgain": "확인 (다시 표시하지 않음)",
+            "migration": {
+                "multipleAmmunitions.consoleInfo": "PF2e Ranged Combat - 마이그레이션 1 실행: 다중 탄약 업데이트",
+                "thrownWeaponGroups.consoleInfo": "PF2e Ranged Combat - 마이그레이션 2 실행: 투척 무기 그룹",
+                "huntedPrey.consoleInfo": "PF2e Ranged Combat - 마이그레이션 3 실행: 사냥감 배열"
+            }
+        },
+        "actions": {
+            "alchemicalCrossbow": {
+                "warningAlreadyLoaded": "{token}의 {weapon}에 이미 {bomb}이(가) 장전되어 있습니다.",
+                "bombWillBeReturned": "{bomb}이(가) 인벤토리로 돌아갑니다.",
+                "usesWillBeWasted": "{bomb}의 남은 사용 횟수는 낭비됩니다.",
+                "loadInsteadDialogTitle": "{weapon} 이미 장전됨",
+                "weaponIsLoadedWithCharges": "{weapon}에 {bomb}이(가) 장전되어 있으며 {charges}/{maxCharges}회 사용 가능합니다.",
+                "loadInstead": "대신 {bomb}을(를) 장전하시겠습니까?",
+                "buttonLoad": "장전",
+                "buttonDoNotLoad": "장전 안 함",
+                "lesser": "Lesser",
+                "tokenLoadsWeaponWithBomb": "{token}이(가) {weapon}에 {bomb}을(를) 장전합니다.",
+                "warningWeaponNotLoaded": "{token}의 {weapon}에 연금 폭탄(alchemical bomb)이 장전되어 있지 않습니다.",
+                "warningNoAlchemicalCrossbow": "{token}에게 연금 석궁(Alchemical Crossbow)이 없습니다.",
+                "warningNoLesserAlchemicalBombs": "{token}에게 에너지 피해를 주는 lesser 연금 폭탄이 없습니다.",
+                "shouldUnloadDialogTitle": "{bomb} 폐기",
+                "shouldUnloadDialogRestWasted": "남은 사용 횟수는 낭비됩니다.",
+                "shouldUnloadInstead": "정말로 {weapon}에서 {bomb}을(를) 내리시겠습니까?",
+                "buttonUnload": "내리기",
+                "buttonDoNotUnload": "내리지 않음",
+                "tokenUnloadsBombFromWeapon": "{token}이(가) {weapon}에서 {bomb}을(를) 내립니다."
+            },
+            "alchemicalShot": {
+                "warningNoFeat": "{actor}에게 Alchemical Shot 재주가 없습니다.",
+                "warningNotWieldingProperWeapon": "{actor}이(가) 화기 또는 석궁을 들고 있지 않습니다.",
+                "warningNoAlchemicalBombs": "{actor}에게 연금 폭탄이 없습니다.",
+                "pourBombIntoWeapon": "{actor}이(가) {bomb}의 내용물을 {weapon}에 부어 넣습니다.",
+                "alchemicalShot": "Alchemical Shot"
+            },
+            "riskyReload": {
+                "warningNotWieldingProperWeapon": "{actor}이(가) 화기를 들고 있지 않습니다.",
+                "weaponJammed": "{actor}의 Risky Reload 타격이 실패해 무기가 걸렸습니다!"
+            }
+        },
+        "feat": {
+            "fakeOut": {
+                "config": {
+                    "description": "Fake Out 자동화 처리 방식을 제어합니다.",
+                    "dc": {
+                        "name": "Fake Out DC",
+                        "hint": "Fake Out 액션 사용 시 굴려야 하는 DC. 표준 Aid DC는 리마스터 이전 20, 리마스터 이후 15이며, 적의 AC를 사용하는 하우스 룰도 흔합니다.",
+                        "enemyDC": "적의 AC"
+                    },
+                    "fireWeapon": {
+                        "name": "무기 발사",
+                        "hint": "Fake Out 사용 시 실제로 무기를 발사할지 여부. Pathfinder Society 규정은 발사하지 않도록 명시합니다."
+                    }
+                },
+                "name": "Fake Out",
+                "noWeapon": "{actor}이(가) 장전된 화기나 석궁을 들고 있지 않습니다.",
+                "noTarget": "단일 대상을 선택해야 합니다.",
+                "result": {
+                    "success": "동료의 굴림에 +{bonus} 상황 보너스를 부여합니다.",
+                    "failure": "동료를 돕는 데 실패합니다.",
+                    "criticalFailure": "동료의 굴림에 -1 상황 페널티가 부여됩니다."
+                }
+            }
+        }
+    }
+}
